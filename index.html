@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benschop Architectuur — Architectuur &amp; Bouwadvies</title>
+  <meta name="description" content="ARIEBENSCHOP architectuur en bouwadvies — zelfstandig architectenbureau met ruime ervaring op het gebied van architectuur en bouwregelgeving." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       CSS RESET & BASE
+    =========================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #f8f7f4;
+      --color-white: #ffffff;
+      --color-dark: #111111;
+      --color-dark-mid: #1e1e1e;
+      --color-mid: #3a3a3a;
+      --color-muted: #888888;
+      --color-light: #e8e5df;
+      --color-accent: #c8a96e;
+      --color-accent-dark: #a8893e;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --nav-height: 80px;
+      --section-pad: 120px;
+      --container-max: 1280px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===========================
+       NAVIGATION
+    =========================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .nav.scrolled {
+      background: rgba(248, 247, 244, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .nav__logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav__logo-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-dark);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .nav__logo-sub {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav__links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-mid);
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-accent);
+      transition: width var(--transition);
+    }
+
+    .nav__links a:hover {
+      color: var(--color-dark);
+    }
+
+    .nav__links a:hover::after {
+      width: 100%;
+    }
+
+    .nav__cta {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-white) !important;
+      background: var(--color-dark);
+      padding: 12px 24px;
+      transition: background var(--transition) !important;
+    }
+
+    .nav__cta::after {
+      display: none !important;
+    }
+
+    .nav__cta:hover {
+      background: var(--color-accent) !important;
+      color: var(--color-white) !important;
+    }
+
+    /* Mobile menu */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--color-dark);
+      transition: var(--transition);
+    }
+
+    /* ===========================
+       HERO SECTION
+    =========================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+      overflow: hidden;
+    }
+
+    .hero__bg-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.3) 60px,
+          rgba(255,255,255,0.3) 61px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.3) 60px,
+          rgba(255,255,255,0.3) 61px
+        );
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 10, 0.85) 0%,
+        rgba(10, 10, 10, 0.3) 50%,
+        rgba(10, 10, 10, 0.1) 100%
+      );
+    }
+
+    /* Architectural line drawings as decoration */
+    .hero__deco {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 55%;
+      height: 100%;
+      opacity: 0.12;
+    }
+
+    .hero__deco svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 48px 80px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero__label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero__label::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--color-accent);
+    }
+
+    .hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--color-white);
+      margin-bottom: 32px;
+      max-width: 800px;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero__desc {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: var(--color-white);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 40px;
+      right: 48px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.4);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.5; }
+    }
+
+    /* ===========================
+       STATS BAR
+    =========================== */
+    .stats {
+      background: var(--color-dark);
+      padding: 0 48px;
+    }
+
+    .stats__inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stats__item {
+      padding: 40px 40px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stats__number {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--color-accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stats__label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ===========================
+       SECTION SHARED STYLES
+    =========================== */
+    .section {
+      padding: var(--section-pad) 48px;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--color-accent);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--color-dark);
+      margin-bottom: 24px;
+    }
+
+    .section-title em {
+      font-style: italic;
+    }
+
+    .section-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--color-mid);
+      max-width: 600px;
+    }
+
+    /* ===========================
+       BUREAU SECTION
+    =========================== */
+    #bureau {
+      background: var(--color-bg);
+    }
+
+    .bureau__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .bureau__image-wrap {
+      position: relative;
+    }
+
+    .bureau__image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bureau__image-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid var(--color-accent);
+      z-index: -1;
+    }
+
+    .bureau__image-label {
+      position: absolute;
+      bottom: 24px;
+      left: -24px;
+      background: var(--color-dark);
+      color: var(--color-white);
+      padding: 20px 24px;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    .bureau__content {
+      padding-left: 40px;
+    }
+
+    .bureau__services {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--color-light);
+    }
+
+    .bureau__service {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--color-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .bureau__service:nth-child(odd) {
+      padding-right: 32px;
+      border-right: 1px solid var(--color-light);
+    }
+
+    .bureau__service:nth-child(even) {
+      padding-left: 32px;
+    }
+
+    .bureau__service-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bureau__service-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--color-accent);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .bureau__service-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--color-dark);
+      margin-bottom: 4px;
+    }
+
+    .bureau__service-desc {
+      font-size: 12px;
+      color: var(--color-muted);
+      line-height: 1.6;
+    }
+
+    /* ===========================
+       VISIE SECTION
+    =========================== */
+    #visie {
+      background: var(--color-dark-mid);
+      color: var(--color-white);
+    }
+
+    #visie .section-title {
+      color: var(--color-white);
+    }
+
+    #visie .section-text {
+      color: rgba(255,255,255,0.65);
+    }
+
+    .visie__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .visie__content {
+      padding-right: 40px;
+    }
+
+    .visie__quote {
+      margin-top: 48px;
+      padding: 32px 40px;
+      border-left: 2px solid var(--color-accent);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .visie__quote p {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .visie__image-wrap {
+      position: relative;
+    }
+
+    .visie__image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+
+    .visie__image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(10,10,10,0.7) 100%
+      );
+    }
+
+    .visie__pillars {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .visie__pillar {
+      background: var(--color-dark-mid);
+      padding: 40px 32px;
+    }
+
+    .visie__pillar-num {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.1);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .visie__pillar-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    .visie__pillar-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* ===========================
+       WERKWIJZE SECTION
+    =========================== */
+    #werkwijze {
+      background: var(--color-bg);
+    }
+
+    .werkwijze__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 80px;
+      align-items: end;
+    }
+
+    .werkwijze__steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--color-light);
+    }
+
+    .werkwijze__step {
+      background: var(--color-bg);
+      padding: 48px 40px;
+      position: relative;
+      transition: background var(--transition);
+    }
+
+    .werkwijze__step:hover {
+      background: var(--color-white);
+    }
+
+    .werkwijze__step-num {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--color-light);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .werkwijze__step-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      margin-bottom: 16px;
+    }
+
+    .werkwijze__step-text {
+      font-size: 14px;
+      color: var(--color-muted);
+      line-height: 1.8;
+    }
+
+    .werkwijze__step-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--color-accent);
+      transition: height var(--transition);
+    }
+
+    .werkwijze__step:hover .werkwijze__step-accent {
+      height: 100%;
+    }
+
+    /* ===========================
+       PROJECTEN SECTION
+    =========================== */
+    #projecten {
+      background: var(--color-white);
+      padding-bottom: 0;
+    }
+
+    .projecten__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+    }
+
+    .projecten__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-card--large {
+      grid-column: span 2;
+    }
+
+    .project-card__img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: grayscale(20%);
+    }
+
+    .project-card--large .project-card__img {
+      aspect-ratio: 16/9;
+    }
+
+    .project-card:hover .project-card__img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+
+    .project-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,10,10,0.8) 0%,
+        rgba(10,10,10,0.2) 50%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover .project-card__overlay {
+      opacity: 1;
+    }
+
+    .project-card__info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all var(--transition);
+    }
+
+    .project-card:hover .project-card__info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .project-card__location {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .project-card__title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--color-white);
+    }
+
+    /* Project list table */
+    .projecten__list {
+      margin-top: 2px;
+      background: var(--color-dark);
+      padding: 64px 48px;
+    }
+
+    .projecten__list-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .projecten__list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .projecten__list-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--color-white);
+    }
+
+    .projecten__table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .projecten__table thead tr {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .projecten__table th {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      padding: 0 0 16px;
+      text-align: left;
+    }
+
+    .projecten__table th:last-child {
+      text-align: right;
+    }
+
+    .projecten__table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background var(--transition);
+    }
+
+    .projecten__table tbody tr:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .projecten__table td {
+      padding: 14px 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .projecten__table td:first-child {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: rgba(255,255,255,0.25);
+      width: 80px;
+    }
+
+    .projecten__table td:nth-child(2) {
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .projecten__table td:last-child {
+      text-align: right;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===========================
+       CONTACT SECTION
+    =========================== */
+    #contact {
+      background: var(--color-bg);
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact__info {
+      padding-right: 40px;
+    }
+
+    .contact__details {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact__detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--color-light);
+    }
+
+    .contact__detail-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--color-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact__detail-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--color-accent);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .contact__detail-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact__detail-value {
+      font-size: 15px;
+      color: var(--color-dark);
+      font-weight: 400;
+    }
+
+    .contact__detail-value a {
+      transition: color var(--transition);
+    }
+
+    .contact__detail-value a:hover {
+      color: var(--color-accent);
+    }
+
+    .contact__kvk {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--color-white);
+      border: 1px solid var(--color-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .contact__kvk-item-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact__kvk-item-value {
+      font-size: 14px;
+      color: var(--color-dark);
+    }
+
+    /* Contact Form */
+    .contact__form-wrap {
+      background: var(--color-white);
+      padding: 48px;
+      border: 1px solid var(--color-light);
+    }
+
+    .contact__form-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--color-dark);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: var(--color-bg);
+      border: 1px solid var(--color-light);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--color-dark);
+      outline: none;
+      transition: border-color var(--transition);
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--color-accent);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn--dark {
+      background: var(--color-dark);
+      color: var(--color-white);
+      width: 100%;
+      justify-content: center;
+      padding: 18px 36px;
+    }
+
+    .btn--dark:hover {
+      background: var(--color-accent);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    .footer {
+      background: var(--color-dark);
+      padding: 80px 48px 40px;
+    }
+
+    .footer__inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .footer__top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer__brand-name {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--color-white);
+      margin-bottom: 8px;
+    }
+
+    .footer__brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 24px;
+    }
+
+    .footer__brand-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      max-width: 280px;
+    }
+
+    .footer__col-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 24px;
+    }
+
+    .footer__links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer__links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer__contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer__contact-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--color-accent);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer__contact-item span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .footer__contact-item a {
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+
+    .footer__contact-item a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+    }
+
+    .footer__copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer__reg {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      text-align: right;
+    }
+
+    /* ===========================
+       MOBILE MENU OVERLAY
+    =========================== */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--color-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.05em;
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--color-accent);
+    }
+
+    .mobile-menu__close {
+      position: absolute;
+      top: 28px;
+      right: 48px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.6);
+      font-size: 32px;
+      line-height: 1;
+      background: none;
+      border: none;
+    }
+
+    /* ===========================
+       SCROLL ANIMATIONS
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      :root {
+        --section-pad: 80px;
+      }
+
+      .nav {
+        padding: 0 32px;
+      }
+
+      .section {
+        padding: var(--section-pad) 32px;
+      }
+
+      .bureau__grid,
+      .visie__grid,
+      .contact__grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .bureau__content,
+      .visie__content {
+        padding: 0;
+      }
+
+      .bureau__image-wrap {
+        max-width: 500px;
+      }
+
+      .stats__inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .werkwijze__header {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .werkwijze__steps {
+        grid-template-columns: 1fr;
+      }
+
+      .projecten__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-card--large {
+        grid-column: span 2;
+      }
+
+      .footer__top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .visie__pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-height: 64px;
+        --section-pad: 64px;
+      }
+
+      .nav {
+        padding: 0 24px;
+      }
+
+      .nav__links {
+        display: none;
+      }
+
+      .nav__hamburger {
+        display: flex;
+      }
+
+      .section {
+        padding: var(--section-pad) 24px;
+      }
+
+      .hero__content {
+        padding: 0 24px 64px;
+      }
+
+      .hero__scroll {
+        right: 24px;
+      }
+
+      .stats {
+        padding: 0 24px;
+      }
+
+      .stats__inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .bureau__services {
+        grid-template-columns: 1fr;
+      }
+
+      .bureau__service:nth-child(odd) {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .bureau__service:nth-child(even) {
+        padding-left: 0;
+      }
+
+      .projecten__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card--large {
+        grid-column: span 1;
+      }
+
+      .project-card__overlay {
+        opacity: 1;
+      }
+
+      .project-card__info {
+        opacity: 1;
+        transform: none;
+      }
+
+      .projecten__list {
+        padding: 48px 24px;
+      }
+
+      .contact__form-wrap {
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        padding: 64px 24px 32px;
+      }
+
+      .footer__top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .footer__reg {
+        text-align: center;
+      }
+
+      .werkwijze__header {
+        margin-bottom: 48px;
+      }
+
+      .projecten__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+       NAVIGATION
+  ======================== -->
+  <nav class="nav" id="mainNav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-name">Benschop</span>
+        <span class="nav__logo-sub">Architectuur &amp; Bouwadvies</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#bureau">Bureau</a></li>
+        <li><a href="#visie">Visie</a></li>
+        <li><a href="#werkwijze">Werkwijze</a></li>
+        <li><a href="#projecten">Projecten</a></li>
+        <li><a href="#contact" class="nav__cta">Contact</a></li>
+      </ul>
+      <div class="nav__hamburger" id="hamburger" role="button" aria-label="Menu openen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Menu sluiten">&times;</button>
+    <a href="#bureau" class="mobile-link">Bureau</a>
+    <a href="#visie" class="mobile-link">Visie</a>
+    <a href="#werkwijze" class="mobile-link">Werkwijze</a>
+    <a href="#projecten" class="mobile-link">Projecten</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- ========================
+       HERO
+  ======================== -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__bg-pattern"></div>
+      <!-- Architectural SVG decoration -->
+      <div class="hero__deco">
+        <svg viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <!-- Building outline 1 -->
+          <rect x="80" y="200" width="200" height="500" fill="none" stroke="white" stroke-width="1"/>
+          <rect x="100" y="220" width="60" height="80" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="180" y="220" width="60" height="80" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="100" y="330" width="60" height="80" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="180" y="330" width="60" height="80" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="100" y="440" width="60" height="80" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="180" y="440" width="60" height="80" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="130" y="580" width="40" height="120" fill="none" stroke="white" stroke-width="0.5"/>
+          <!-- Roof lines -->
+          <line x1="80" y1="200" x2="180" y2="100" stroke="white" stroke-width="0.8"/>
+          <line x1="280" y1="200" x2="180" y2="100" stroke="white" stroke-width="0.8"/>
+          <!-- Building outline 2 -->
+          <rect x="350" y="300" width="320" height="400" fill="none" stroke="white" stroke-width="1"/>
+          <rect x="370" y="320" width="80" height="100" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="470" y="320" width="80" height="100" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="570" y="320" width="80" height="100" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="370" y="440" width="80" height="100" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="470" y="440" width="80" height="100" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="570" y="440" width="80" height="100" fill="none" stroke="white" stroke-width="0.5"/>
+          <rect x="430" y="560" width="140" height="140" fill="none" stroke="white" stroke-width="0.5"/>
+          <!-- Horizontal lines -->
+          <line x1="0" y1="700" x2="800" y2="700" stroke="white" stroke-width="0.5" stroke-dasharray="4,8"/>
+          <line x1="0" y1="750" x2="800" y2="750" stroke="white" stroke-width="0.3" stroke-dasharray="2,12"/>
+          <!-- Grid -->
+          <line x1="0" y1="0" x2="0" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="100" y1="0" x2="100" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="200" y1="0" x2="200" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="300" y1="0" x2="300" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="400" y1="0" x2="400" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="500" y1="0" x2="500" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="600" y1="0" x2="600" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="700" y1="0" x2="700" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+          <line x1="800" y1="0" x2="800" y2="900" stroke="white" stroke-width="0.3" stroke-dasharray="1,20"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <div class="hero__label">Architectuur &amp; Bouwadvies</div>
+      <h1 class="hero__title">
+        Vormgever van<br/><em>omgeving</em><br/>tot deurkruk
+      </h1>
+      <p class="hero__desc">
+        Een zelfstandig werkend architectenbureau met ruime ervaring op het gebied van architectuur en bouwregelgeving. Korte lijnen, snelle levertijden.
+      </p>
+      <div class="hero__actions">
+        <a href="#projecten" class="btn btn--primary">Bekijk projecten</a>
+        <a href="#bureau" class="btn btn--ghost">Over het bureau</a>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========================
+       STATS
+  ======================== -->
+  <div class="stats">
+    <div class="stats__inner">
+      <div class="stats__item reveal">
+        <div class="stats__number">25+</div>
+        <div class="stats__label">Jaar ervaring</div>
+      </div>
+      <div class="stats__item reveal reveal-delay-1">
+        <div class="stats__number">200+</div>
+        <div class="stats__label">Gerealiseerde projecten</div>
+      </div>
+      <div class="stats__item reveal reveal-delay-2">
+        <div class="stats__number">2</div>
+        <div class="stats__label">Categorieën — wonen &amp; utiliteit</div>
+      </div>
+      <div class="stats__item reveal reveal-delay-3">
+        <div class="stats__number">1</div>
+        <div class="stats__label">Architectenregister</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       BUREAU
+  ======================== -->
+  <section class="section" id="bureau">
+    <div class="container">
+      <div class="bureau__grid">
+        <div class="bureau__image-wrap reveal">
+          <img
+            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80"
+            alt="Architectuurproject Benschop"
+            class="bureau__image"
+            loading="lazy"
+          />
+          <div class="bureau__image-accent"></div>
+          <div class="bureau__image-label">Benschop Architectuur</div>
+        </div>
+        <div class="bureau__content reveal reveal-delay-2">
+          <div class="section-label">Het bureau</div>
+          <h2 class="section-title">Architectuur van<br/><em>concept tot realisatie</em></h2>
+          <p class="section-text">
+            ARIEBENSCHOP architectuur en bouwadvies is een zelfstandig werkend architectenbureau met ruime ervaring. Het biedt diensten op het gebied van architectuur en bouwregelgeving. Korte lijnen en snelle levertijden zijn kenmerkend.
+          </p>
+          <p class="section-text" style="margin-top: 20px;">
+            Hedendaagse architectuur wordt voorafgegaan door een complex proces waarin veel invloeden om voorrang strijden. Het bureau wil hierin een rol spelen als vormgever van omgeving tot deurkruk — werkzaam in diverse categorieën projecten, zowel op het gebied van wonen als utiliteit.
+          </p>
+
+          <div class="bureau__services">
+            <div class="bureau__service">
+              <div class="bureau__service-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div>
+                <div class="bureau__service-title">Woningbouw</div>
+                <div class="bureau__service-desc">Nieuwbouw, verbouw &amp; uitbreiding</div>
+              </div>
+            </div>
+            <div class="bureau__service">
+              <div class="bureau__service-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <div class="bureau__service-title">Utiliteit</div>
+                <div class="bureau__service-desc">Bedrijfs- &amp; maatschappelijk vastgoed</div>
+              </div>
+            </div>
+            <div class="bureau__service">
+              <div class="bureau__service-icon">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div>
+                <div class="bureau__service-title">Vergunningen</div>
+                <div class="bureau__service-desc">Omgevingsvergunning &amp; bouwadvies</div>
+              </div>
+            </div>
+            <div class="bureau__service">
+              <div class="bureau__service-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              </div>
+              <div>
+                <div class="bureau__service-title">Bestemmingsplan</div>
+                <div class="bureau__service-desc">Onderzoek &amp; afwijkingsmogelijkheden</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       VISIE
+  ======================== -->
+  <section class="section" id="visie">
+    <div class="container">
+      <div class="visie__grid">
+        <div class="visie__content reveal">
+          <div class="section-label">Onze visie</div>
+          <h2 class="section-title">Integraal ontwerpen,<br/><em>betekenis geven</em></h2>
+          <p class="section-text">
+            ARIEBENSCHOP architectuur en bouwadvies streeft naar een integrale ontwerpbenadering. Tijdens het ontwerpproces is het programma van eisen de sturende factor. Samen met de aspecten als de omgeving, de situatie ter plekke, de relatie tussen binnen en buiten wordt het programma vertaald naar een beeld.
+          </p>
+          <p class="section-text" style="margin-top: 20px;">
+            De architect heeft zowel verplichtingen naar de opdrachtgever als het publieke domein. Nadrukkelijk aandacht voor de grote lijnen in het geheel van een compositie, waardoor de betekenis leesbaar is — zowel wat betreft de samenstellende delen als de organisatie.
+          </p>
+          <div class="visie__quote">
+            <p>"De groei van het idee naar een volwassen product is in de huidige maatschappij een dynamisch geheel, gestuurd vanuit de verschillende disciplines."</p>
+          </div>
+        </div>
+        <div class="visie__image-wrap reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80"
+            alt="Architectuurontwerp"
+            class="visie__image"
+            loading="lazy"
+          />
+          <div class="visie__image-overlay"></div>
+        </div>
+      </div>
+
+      <div class="visie__pillars">
+        <div class="visie__pillar reveal">
+          <div class="visie__pillar-num">01</div>
+          <div class="visie__pillar-title">Programma van Eisen</div>
+          <p class="visie__pillar-text">Het programma van eisen is de sturende factor in elk ontwerpproces — de basis van elk project.</p>
+        </div>
+        <div class="visie__pillar reveal reveal-delay-1">
+          <div class="visie__pillar-num">02</div>
+          <div class="visie__pillar-title">Context &amp; Omgeving</div>
+          <p class="visie__pillar-text">De relatie tussen binnen en buiten, de situatie ter plekke en de omgeving bepalen mede het beeld.</p>
+        </div>
+        <div class="visie__pillar reveal reveal-delay-2">
+          <div class="visie__pillar-num">03</div>
+          <div class="visie__pillar-title">Compositie &amp; Betekenis</div>
+          <p class="visie__pillar-text">Aandacht voor de grote lijnen zorgt dat de betekenis leesbaar is in zowel de delen als het geheel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       WERKWIJZE
+  ======================== -->
+  <section class="section" id="werkwijze">
+    <div class="container">
+      <div class="werkwijze__header">
+        <div class="reveal">
+          <div class="section-label">Werkwijze</div>
+          <h2 class="section-title">Van advies<br/>tot <em>realisatie</em></h2>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="section-text">
+            De werkwijze van het bureau is divers. Van een eenvoudig advies per mail tot een volledig begeleid bouwtraject — de betrokkenheid past zich aan het project aan.
+          </p>
+        </div>
+      </div>
+
+      <div class="werkwijze__steps">
+        <div class="werkwijze__step reveal">
+          <div class="werkwijze__step-accent"></div>
+          <div class="werkwijze__step-num">01</div>
+          <div class="werkwijze__step-title">Oriëntatie &amp; Advies</div>
+          <p class="werkwijze__step-text">
+            Soms beperkt het contact zich tot mailverkeer en telefoongesprekken. Een advies over vergunningvrije mogelijkheden of een eenvoudige tekening — snel en efficiënt.
+          </p>
+        </div>
+        <div class="werkwijze__step reveal reveal-delay-1">
+          <div class="werkwijze__step-accent"></div>
+          <div class="werkwijze__step-num">02</div>
+          <div class="werkwijze__step-title">Ontwerp &amp; Overleg</div>
+          <p class="werkwijze__step-text">
+            Bij complexere projecten volgt een traject van ontwerpstudies en overleg met de gemeente. Eerst worden de bouwmogelijkheden binnen het bestemmingsplan onderzocht.
+          </p>
+        </div>
+        <div class="werkwijze__step reveal reveal-delay-2">
+          <div class="werkwijze__step-accent"></div>
+          <div class="werkwijze__step-num">03</div>
+          <div class="werkwijze__step-title">Vergunning &amp; Realisatie</div>
+          <p class="werkwijze__step-text">
+            Aanvraag omgevingsvergunning en begeleiding tot realisatie. Altijd wordt gekeken wat vergunningvrij mogelijk is — ter besparing van leges en proceduretijd.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       PROJECTEN
+  ======================== -->
+  <section id="projecten" style="background: var(--color-white); padding-top: var(--section-pad);">
+    <div class="container" style="padding: 0 48px;">
+      <div class="projecten__header reveal">
+        <div>
+          <div class="section-label">Portfolio</div>
+          <h2 class="section-title">Geselecteerde<br/><em>projecten</em></h2>
+        </div>
+        <p style="font-size: 14px; color: var(--color-muted); max-width: 320px; line-height: 1.8;">
+          Een selectie uit het portfolio — woningbouw en utiliteitsbouw door heel Nederland.
+        </p>
+      </div>
+    </div>
+
+    <div class="projecten__grid">
+      <!-- Project 1 - Large -->
+      <div class="project-card project-card--large reveal">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"
+          alt="Woningbouwproject"
+          class="project-card__img"
+          loading="lazy"
+        />
+        <div class="project-card__overlay"></div>
+        <div class="project-card__info">
+          <div class="project-card__location">Almere — Woningbouw</div>
+          <div class="project-card__title">Nieuwbouw woning</div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal reveal-delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80"
+          alt="Architectuurproject"
+          class="project-card__img"
+          loading="lazy"
+        />
+        <div class="project-card__overlay"></div>
+        <div class="project-card__info">
+          <div class="project-card__location">Amersfoort — Utiliteit</div>
+          <div class="project-card__title">Schuur verbouw</div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80"
+          alt="Woningproject"
+          class="project-card__img"
+          loading="lazy"
+        />
+        <div class="project-card__overlay"></div>
+        <div class="project-card__info">
+          <div class="project-card__location">Amsterdam — Verbouw</div>
+          <div class="project-card__title">Dakkapel uitbreiding</div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card reveal reveal-delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80"
+          alt="Architectuurproject"
+          class="project-card__img"
+          loading="lazy"
+        />
+        <div class="project-card__overlay"></div>
+        <div class="project-card__info">
+          <div class="project-card__location">Arkel — Woningbouw</div>
+          <div class="project-card__title">Grote verbouwing</div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card reveal reveal-delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80"
+          alt="Woningproject"
+          class="project-card__img"
+          loading="lazy"
+        />
+        <div class="project-card__overlay"></div>
+        <div class="project-card__info">
+          <div class="project-card__location">Asperen — Woningbouw</div>
+          <div class="project-card__title">Verkooppunt nieuwbouw</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project List -->
+    <div class="projecten__list">
+      <div class="projecten__list-inner">
+        <div class="projecten__list-header reveal">
+          <div class="projecten__list-title">Projectenlijst</div>
+          <div class="section-label" style="margin-bottom: 0;">Alle locaties</div>
+        </div>
+        <table class="projecten__table reveal">
+          <thead>
+            <tr>
+              <th>Nr.</th>
+              <th>Locatie</th>
+              <th>Omschrijving</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1910</td><td>Algemeen</td><td>Opslag</td><td>Utiliteit</td></tr>
+            <tr><td>1622</td><td>Almere</td><td>Houten woning</td><td>Woningbouw</td></tr>
+            <tr><td>2205</td><td>Almere</td><td>Nieuwbouw</td><td>Woningbouw</td></tr>
+            <tr><td>1529</td><td>Amerongen</td><td>Nieuwbouw</td><td>Woningbouw</td></tr>
+            <tr><td>1208</td><td>Amersfoort</td><td>Schuur verbouw</td><td>Utiliteit</td></tr>
+            <tr><td>1815</td><td>Amersfoort</td><td>Vernieuwbouw</td><td>Woningbouw</td></tr>
+            <tr><td>1413</td><td>Amsterdam</td><td>Kunstwerkplaats</td><td>Utiliteit</td></tr>
+            <tr><td>1609</td><td>Amsterdam</td><td>Hoogtebepalend</td><td>Woningbouw</td></tr>
+            <tr><td>1803</td><td>Amsterdam</td><td>Hoogtebepalend</td><td>Woningbouw</td></tr>
+            <tr><td>2211</td><td>Amsterdam</td><td>Dakkapel</td><td>Woningbouw</td></tr>
+            <tr><td>1522</td><td>Arkel</td><td>Grote verbouwing</td><td>Woningbouw</td></tr>
+            <tr><td>2108</td><td>Arkel</td><td>Uitbreiding</td><td>Woningbouw</td></tr>
+            <tr><td>1602</td><td>Asperen</td><td>Verkooppunt</td><td>Utiliteit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       CONTACT
+  ======================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__info reveal">
+          <div class="section-label">Contact</div>
+          <h2 class="section-title">Neem<br/><em>contact op</em></h2>
+          <p class="section-text">
+            Heeft u een bouwplan, een vraag over vergunningen of wilt u vrijblijvend kennismaken? Neem contact op — korte lijnen en snelle reactie zijn kenmerkend voor de werkwijze.
+          </p>
+
+          <div class="contact__details">
+            <div class="contact__detail">
+              <div class="contact__detail-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact__detail-label">E-mail</div>
+                <div class="contact__detail-value">
+                  <a href="mailto:info@ariebenschop-architectuur.nl">info@ariebenschop-architectuur.nl</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact__detail">
+              <div class="contact__detail-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact__detail-label">Telefoon</div>
+                <div class="contact__detail-value">
+                  <a href="tel:0629362801">06 29 36 28 01</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact__detail">
+              <div class="contact__detail-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact__detail-label">Adres</div>
+                <div class="contact__detail-value">Overboeicop 56<br/>4145 NR Schoonrewoerd</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__kvk">
+            <div class="contact__kvk-item">
+              <div class="contact__kvk-item-label">KvK nummer</div>
+              <div class="contact__kvk-item-value">56309317</div>
+            </div>
+            <div class="contact__kvk-item">
+              <div class="contact__kvk-item-label">Architectenregister</div>
+              <div class="contact__kvk-item-value">1.980301.011</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__form-wrap reveal reveal-delay-2">
+          <div class="contact__form-title">Stuur een bericht</div>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="naam">Naam</label>
+                <input class="form-input" type="text" id="naam" name="naam" placeholder="Uw naam" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">E-mail</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="uw@email.nl" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="onderwerp">Onderwerp</label>
+              <input class="form-input" type="text" id="onderwerp" name="onderwerp" placeholder="Onderwerp van uw bericht" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bericht">Bericht</label>
+              <textarea class="form-textarea" id="bericht" name="bericht" placeholder="Beschrijf uw project of vraag..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--dark">
+              Bericht versturen
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       FOOTER
+  ======================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand-name">Benschop</div>
+          <div class="footer__brand-sub">Architectuur &amp; Bouwadvies</div>
+          <p class="footer__brand-desc">
+            Een zelfstandig werkend architectenbureau met ruime ervaring. Diensten op het gebied van architectuur en bouwregelgeving. Korte lijnen en snelle levertijden zijn kenmerkend.
+          </p>
+        </div>
+        <div>
+          <div class="footer__col-title">Navigatie</div>
+          <ul class="footer__links">
+            <li><a href="#bureau">Bureau</a></li>
+            <li><a href="#visie">Visie</a></li>
+            <li><a href="#werkwijze">Werkwijze</a></li>
+            <li><a href="#projecten">Projecten</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Diensten</div>
+          <ul class="footer__links">
+            <li><a href="#bureau">Woningbouw</a></li>
+            <li><a href="#bureau">Utiliteitsbouw</a></li>
+            <li><a href="#bureau">Omgevingsvergunning</a></li>
+            <li><a href="#bureau">Bouwadvies</a></li>
+            <li><a href="#bureau">Bestemmingsplan</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span><a href="mailto:info@ariebenschop-architectuur.nl">info@ariebenschop-architectuur.nl</a></span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span><a href="tel:0629362801">06 29 36 28 01</a></span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Overboeicop 56<br/>4145 NR Schoonrewoerd</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__copy">
+          &copy; 2026 — Alle rechten voorbehouden — ARIEBENSCHOP architectuur en bouwadvies
+        </div>
+        <div class="footer__reg">
+          KvK 56309317 &nbsp;|&nbsp; Architectenregister 1.980301.011
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================
+       JAVASCRIPT
+  ======================== -->
+  <script>
+    // ---- Sticky nav ----
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ---- Mobile menu ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose = document.getElementById('menuClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    menuClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---- Scroll reveal ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ---- Active nav link ----
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav__links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.style.color = 'var(--color-dark)';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // ---- Contact form ----
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Verzonden!';
+      btn.style.background = '#4caf50';
+      setTimeout(() => {
+        btn.innerHTML = 'Bericht versturen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // ---- Smooth scroll for anchor links ----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: offset, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
